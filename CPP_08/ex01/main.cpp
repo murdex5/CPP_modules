@@ -25,7 +25,7 @@ int main(void)
         }
     }
 
-    std::cout << "\n\n--------- Test 2 --------- \n\n";
+    std::cout << "--------- Test 2 --------- \n\n";
 
     {
         Span big(10000);
@@ -44,7 +44,7 @@ int main(void)
         }
     }
 
-    std::cout << "\n\n--------- Test 3 --------- \n\n";
+    std::cout << "--------- Test 3 --------- \n\n";
 
     {
         std::srand(std::time(NULL));
@@ -62,6 +62,40 @@ int main(void)
         catch (const std::exception &e)
         {
             std::cout << "Caught: " << e.what() << std::endl;
+        }
+    }
+    std::cout << "--------- Test 4 --------- \n\n";
+    {
+        int count = 0;
+        std::srand(std::time(NULL));
+        Span big_manual(10000);
+        try
+        {
+            while (count < 10000)
+            {
+                big_manual.addNumber(std::rand());
+                // uncomment cout from addnumber() to see the numbers added
+                count++;
+            }
+            std::cout << big_manual.shortestSpan() << std::endl;
+            std::cout << big_manual.longestSpan() << std::endl;
+        }
+        catch (const std::exception &e)
+        {
+            std::cerr << e.what() << '\n';
+        }
+    }
+    std::cout << "--------- Test 5 --------- \n\n";
+    {
+        Span sp(1);
+        sp.addNumber(4);
+        try
+        {
+            std::cout << sp.longestSpan() << std::endl;
+        }
+        catch (const std::exception &e)
+        {
+            std::cerr << e.what() << '\n';
         }
     }
     return 0;

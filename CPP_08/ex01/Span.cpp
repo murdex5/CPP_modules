@@ -29,6 +29,7 @@ void Span::addNumber(int n)
     if (_data.size() >= _max)
         throw SpanFullException();
     _data.push_back(n);
+    // std::cout << "Number: " << n << " added\n";
 }
 
 int Span::shortestSpan() const

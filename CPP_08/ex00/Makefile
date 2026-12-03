@@ -1,4 +1,4 @@
-NAME     = array
+NAME     = scratch
 
 CC       = g++
 

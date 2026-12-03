@@ -3,6 +3,8 @@
 
 #include <algorithm>
 #include <exception>
+#include <iterator>
+#include <iostream>
 
 class NotFoundException : public std::exception
 {

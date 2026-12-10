@@ -63,7 +63,7 @@ void PmergeMe::sortVector(std::vector<Item> &v)
     size_t m = n / 2;
     bool hasStraggler = (n % 2 == 1);
 
-    std::vector<std::pair<Item, Item>> pairs;
+    std::vector<std::pair<Item, Item> > pairs;
     std::vector<Item> winners;
     for (size_t i = 0; i < m; i++)
     {
@@ -142,7 +142,7 @@ void PmergeMe::sortList(std::list<Item> &v)
     size_t m = n / 2;
     bool hasStraggler = (n % 2 == 1);
 
-    std::list<std::pair<Item, Item>> pairs;
+    std::list<std::pair<Item, Item> > pairs;
     std::list<Item> winners;
     std::list<Item>::iterator it = v.begin();
     for (size_t i = 0; i < m; i++)
@@ -168,7 +168,7 @@ void PmergeMe::sortList(std::list<Item> &v)
     bool first = true;
     for (std::list<Item>::iterator w = winners.begin(); w != winners.end(); ++w)
     {
-        std::list<std::pair<Item, Item>>::iterator p = pairs.begin();
+        std::list<std::pair<Item, Item> >::iterator p = pairs.begin();
         std::advance(p, w->second);
         if (first)
         {

@@ -8,7 +8,7 @@ SRCS     =  main.cpp
 
 OBJS     = $(SRCS:.cpp=.o)
 
-HEADERS  = MutatedStack.hpp
+HEADERS  = MutantStack.hpp
 
 all: $(NAME)
 

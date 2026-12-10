@@ -236,3 +236,42 @@ static double toMicro(clock_t start, clock_t end)
 {
     return static_cast<double>(end - start) * 1000000.0 / CLOCKS_PER_SEC;
 }
+
+void PmergeMe::run()
+{
+    clock_t startVec = clock();
+    std::vector<Item> vec;
+
+    for (size_t i = 0; i < _input.size(); i++)
+        vec.push_back(Item(_input[i], 0));
+
+    sortVector(vec);
+    _sortedVec.clear();
+    for (size_t i = 0; i < vec.size(); i++)
+        _sortedVec.push_back(vec[i].first);
+    double timeVec = toMicro(startVec, clock());
+
+    // List
+    clock_t startList = clock();
+    std::list<Item> lst;
+    for (size_t i = 0; i < _input.size(); i++)
+        lst.push_back(Item(_input[i], 0));
+    sortList(lst);
+    _sortedList.clear();
+    for (std::list<Item>::iterator it = lst.begin(); it != lst.end(); ++it)
+        _sortedList.push_back(it->first);
+    double timeList = toMicro(startList, clock());
+
+    std::cout << "Before:";
+    for (size_t i = 0; i < _input.size(); i++)
+        std::cout << " " << _input[i];
+    std::cout << std::endl;
+    std::cout << "After: ";
+    for (size_t i = 0; i < _sortedVec.size(); i++)
+        std::cout << " " << _sortedVec[i];
+    std::cout << std::endl;
+
+    std::cout << std::fixed << std::setprecision(5);
+    std::cout << "Time to process a range of " << _input.size() << " elements with std::vector : " << timeVec << " us" << std::endl;
+    std::cout << "Time to process a range of " << _input.size() << " elements with std::list   : " << timeList << " us" << std::endl;
+}

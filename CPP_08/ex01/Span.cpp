@@ -1,12 +1,8 @@
 #include "Span.hpp"
 
-Span::Span(unsigned int max) : _max(max) {
-                                   // std::cout << "Default constructor called\n";
-                               };
+Span::Span(unsigned int max) : _max(max) {};
 
-Span::Span(const Span &other) : _max(other._max), _data(other._data) {
-                                    // std::cout << "Copy constructor called\n";
-                                };
+Span::Span(const Span &other) : _max(other._max), _data(other._data) {};
 
 Span &Span::operator=(const Span &other)
 {
@@ -18,9 +14,7 @@ Span &Span::operator=(const Span &other)
     return *this;
 }
 
-Span::~Span()
-{
-}
+Span::~Span() {}
 
 // memmber functions
 

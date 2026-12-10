@@ -3,17 +3,14 @@
 #include <stack>
 #include <stdexcept>
 
-RPN::RPN() {};
-
-RPN::RPN(const RPN &other) { (void)other; };
-
+RPN::RPN() {}
+RPN::RPN(const RPN &other) { (void)other; }
 RPN &RPN::operator=(const RPN &other)
 {
     (void)other;
     return *this;
-};
-
-RPN::~RPN() {};
+}
+RPN::~RPN() {}
 
 int RPN::evaluate(const std::string &expr) const
 {
@@ -28,7 +25,7 @@ int RPN::evaluate(const std::string &expr) const
         char c = token[0];
         if (c >= '0' && c <= '9')
             st.push(c - '0');
-        else if (c == '+' || c == '-' || c == '+' || c == '/')
+        else if (c == '+' || c == '-' || c == '*' || c == '/')
         {
             if (st.size() < 2)
                 throw std::runtime_error("Error");

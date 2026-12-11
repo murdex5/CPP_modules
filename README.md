@@ -1,6 +1,21 @@
-# 42 C++ Modules 00 - 04
+# 42 C++ Modules
 
-This repository contains the solutions for the first five modules of the 42 C++ curriculum. These modules introduce the fundamentals of Object-Oriented Programming (OOP) in C++98, progressing from basic syntax to complex concepts like inheritance, polymorphism, and abstract classes.
+This repository contains solutions for the 42 C++ modules 00 through 09. The projects progress from C++98 basics and object-oriented programming to templates, containers, exceptions, casts, and small algorithmic applications.
+
+## Project overview
+
+| Module | Main topics |
+| --- | --- |
+| CPP_00 | Classes, member functions, streams, and encapsulation |
+| CPP_01 | Memory allocation, references, pointers to members, and file I/O |
+| CPP_02 | Fixed-point numbers, canonical form, and operator overloading |
+| CPP_03 | Inheritance and derived classes |
+| CPP_04 | Virtual functions, abstract classes, interfaces, and polymorphism |
+| CPP_05 | Exceptions, bureaucratic forms, and polymorphic form execution |
+| CPP_06 | Scalar conversion, serialization, and runtime type identification |
+| CPP_07 | Function templates, template iterators, and template arrays |
+| CPP_08 | STL containers, algorithms, and container adapters |
+| CPP_09 | Bitcoin exchange, reverse Polish notation, and merge-insert sorting |
 
 ## Module 00: Namespaces, classes, member functions, stdio streams, initialization lists
 *(Located in the `CPP_00` folder)*
@@ -59,13 +74,57 @@ This module introduces class inheritance in C++, demonstrating how derived class
 ## Module 04: Subtype polymorphism, abstract classes, interfaces
 *(Located in the `CPP_04` folder)*
 
-This module delves into runtime polymorphism, highlighting how C++ handles object behavior dynamically via virtual functions, abstract classes, and deep copies.
+This module covers runtime polymorphism, abstract classes, deep copies, and interfaces.
 
-### Key Concepts Covered
-* **Subtype Polymorphism & Virtual Functions:** Using `virtual` keywords to ensure the correct derived class methods and destructors are called via base class pointers.
-* **Abstract Classes & Pure Virtual Functions:** Creating classes that cannot be instantiated and serve solely as blueprints/interfaces.
-* **Deep vs. Shallow Copies:** Properly managing dynamically allocated memory within classes during copy construction and assignment to prevent memory leaks and double-free errors.
-* **Interfaces:** Creating fully abstract classes composed entirely of pure virtual functions.
+* **Subtype polymorphism:** Uses virtual functions so base-class pointers call derived-class behavior.
+* **Abstract classes:** Defines interfaces with pure virtual functions that derived classes must implement.
+* **Memory ownership:** Practices shallow and deep copies for classes that manage dynamically allocated resources.
+
+## Module 05: Repetition and exceptions
+*(Located in the `CPP_05` folder)*
+
+This module introduces exceptions and applies object-oriented design to a bureaucratic system.
+
+* **ex00 - Bureaucrat**: Implements a `Bureaucrat` with grade limits and custom exceptions.
+* **ex01 - Form up**: Adds a `Form` class that bureaucrats can sign.
+* **ex02 - No, you need form 28B**: Uses abstract forms and polymorphism for several executable form types.
+* **ex03 - At least this beats coffee-making**: Implements an `Intern` that creates form objects by name.
+
+## Module 06: C++ casts
+*(Located in the `CPP_06` folder)*
+
+This module covers explicit conversions and runtime type identification.
+
+* **ex00 - Conversion of scalar types**: Detects a scalar literal and converts it to `char`, `int`, `float`, and `double`.
+* **ex01 - Serialization**: Converts pointers and objects to an integer representation and restores them safely.
+* **ex02 - Identify real type**: Identifies an unknown polymorphic object as `A`, `B`, or `C` using `dynamic_cast`.
+
+## Module 07: C++ templates
+*(Located in the `CPP_07` folder)*
+
+This module introduces generic programming with function and class templates.
+
+* **ex00 - Start with a few functions**: Implements generic `swap`, `min`, and `max` functions.
+* **ex01 - Iter**: Applies a function template to every element in an array.
+* **ex02 - Array**: Implements a generic array class with bounds checking and copy semantics.
+
+## Module 08: Templated containers, iterators, algorithms
+*(Located in the `CPP_08` folder)*
+
+This module practices the C++ Standard Library containers and algorithms.
+
+* **ex00 - Easy find**: Searches a container for the first matching value using templates.
+* **ex01 - Span**: Stores integers and calculates shortest and longest spans.
+* **ex02 - Mutated abomination**: Extends `std::stack` to make it iterable like a container.
+
+## Module 09: CPP exercises
+*(Located in the `CPP_09` folder)*
+
+This module combines STL containers with practical parsing and sorting applications.
+
+* **ex00 - Bitcoin Exchange**: Reads an exchange-rate database and evaluates dated Bitcoin values from an input file.
+* **ex01 - Reverse Polish Notation**: Calculates expressions written in reverse Polish notation.
+* **ex02 - PmergeMe**: Implements merge-insert sorting and compares execution with `std::vector` and `std::list` containers.
 
 ---
 
@@ -101,6 +160,20 @@ cd CPP_04/ex00
 make
 ./Polymorphism  # (Or the specific executable name defined in the ex00 Makefile)
 # Demonstrates virtual function resolution (e.g., Animal, Dog, Cat sounds).
+```
+
+### Example: Running Scalar Conversion
+```bash
+cd CPP_06/ex00
+make
+./convert 42
+```
+
+### Example: Running Reverse Polish Notation
+```bash
+cd CPP_09/ex01
+make
+./rpn "8 9 * 9 - 9 - 9 - 4 - 1 +"
 ```
 
 ### Cleaning Up
